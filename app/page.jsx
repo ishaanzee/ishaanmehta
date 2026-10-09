@@ -12,6 +12,7 @@ export default function Home() {
           <a href="https://github.com/ishaanzee">github</a>
           <a href="https://linkedin.com/in/ishaan-mehta-962b3a351">linkedin</a>
           <a href="/resume" target="_blank">resume.pdf</a>
+          <a href="/blog">blog</a>
         </nav>
       </header>
 
