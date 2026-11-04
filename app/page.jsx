@@ -55,7 +55,7 @@ export default function Home() {
             <li><a href="https://github.com/Blaizzy/mlx-vlm/pull/2452" target="_blank" rel="noreferrer">#2452</a>Made weight conversion idempotent, so converted and quantized checkpoints load instead of crashing.<span className="pr-status pr-merged">merged</span></li>
             <li><a href="https://github.com/Blaizzy/mlx-vlm/pull/2453" target="_blank" rel="noreferrer">#2453</a>Fixed the small model&apos;s config so it loads and matches the PyTorch reference.<span className="pr-status pr-merged">merged</span></li>
             <li><a href="https://github.com/Blaizzy/mlx-vlm/pull/2454" target="_blank" rel="noreferrer">#2454</a>Fixed a Metal sampling kernel that didn&apos;t compile in bf16 and lost precision in fp16.<span className="pr-status pr-merged">merged</span></li>
-            <li><a href="https://github.com/Blaizzy/mlx-vlm/pull/2468" target="_blank" rel="noreferrer">#2468</a>Moved the segmentation upsample to an existing GPU kernel, making segmentation 7–9% faster.<span className="pr-status">in review</span></li>
+            <li><a href="https://github.com/Blaizzy/mlx-vlm/pull/2468" target="_blank" rel="noreferrer">#2468</a>Moved the segmentation upsample to an existing GPU kernel, making segmentation 7–9% faster.<span className="pr-status pr-merged">merged</span></li>
             <li><a href="https://github.com/Blaizzy/mlx-vlm/pull/2469" target="_blank" rel="noreferrer">#2469</a>Got the large model loading by adding its multi-scale projector and multi-level deformable attention.<span className="pr-status">in review</span></li>
           </ul>
         </article>

@@ -14,7 +14,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = getProject(slug);
-  return project ? { title: `${project.title} - Ishaan Mehta` } : {};
+  if (!project) return {};
+  const title = `${project.title} - Ishaan Mehta`;
+  // Setting openGraph here replaces the site-wide card, so name an image explicitly.
+  const images = [project.cover || "/opengraph-image"];
+  return {
+    title,
+    description: project.summary,
+    openGraph: { title, description: project.summary, url: `/projects/${slug}`, siteName: "Ishaan Mehta", type: "article", images },
+    twitter: { card: "summary_large_image", title, description: project.summary, images },
+  };
 }
 
 export default async function ProjectPage({ params }) {
