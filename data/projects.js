@@ -40,6 +40,13 @@ export const projects = {
     github: "https://github.com/ishaanzee/kernelopt",
     media: [],
   },
+  specdec: {
+    slug: "specdec",
+    title: "specdec",
+    summary: "Speculative decoding for Qwen3.8-27B on my M3 Pro. It generates 2.8× faster than llama.cpp (6.6 to 18.3 tokens per second) on the same quantized weights, after I rewrote the GPU kernel that was making it slow to check guesses.",
+    notes: "plain decoding of this model on this machine is stuck near 7 tok/s: every token reads all 17.7 gb of weights once, and memory bandwidth caps that around 8. speculative decoding gets past the cap by checking several guessed tokens in one pass, but that only pays off if the pass costs about the same as one token. in both mlx and llama.cpp it didn't, because the quantized matmul kernels read the weights again for every few rows. i wrote a metal kernel for each that reads and dequantizes every weight once, which moved the best draft length from 3 to 7. two other things had to work first. the usual mlx 4-bit conversion is measurably worse than the gguf, so i wrote a converter that maps the gguf's own weights into mlx's layout. and 48 of the model's 64 layers carry recurrent state that can't be trimmed like a kv cache, so rejected drafts are rolled back by replaying just the recurrence for the kept tokens (3–4 ms, bitwise equal to rerunning the model). it runs as an openai-compatible server with streaming, tool calls and prompt caching.",
+    media: [],
+  },
   lamp: {
     slug: "lamp",
     title: "lamp robot simulation",

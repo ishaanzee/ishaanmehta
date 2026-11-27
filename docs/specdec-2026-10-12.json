@@ -1,0 +1,51 @@
+{
+  "measured_on": "2026-10-12",
+  "hardware": "M3 Pro (18-core GPU, 36 GB)",
+  "model": "Qwen3.8-27B, Q4_K_M",
+  "source": "specdec README.md and notes/mlx-qmm-kernel.md",
+  "headline": {
+    "baseline_tok_s": 6.64,
+    "best_tok_s": 18.3,
+    "speedup": 2.76,
+    "ppl_reference": 6.122,
+    "ppl_best": 6.131,
+    "lower_quality_tok_s": 28.31,
+    "lower_quality_ppl": 6.275
+  },
+  "charts": [
+    {
+      "id": "tok_s",
+      "title": "Generation speed, same weights",
+      "note": "greedy, 256 new tokens, mean of 6 prompts",
+      "points": [
+        { "run": "llama_plain", "label": "llama.cpp, no speculation", "value": 6.64 },
+        { "run": "llama_stock", "label": "llama.cpp, MTP (2 drafts) + n-gram", "value": 11.39 },
+        { "run": "llama_patched", "label": "llama.cpp, patched kernel, DFlash2 (7 drafts)", "value": 14.13 },
+        { "run": "mlx_best", "label": "MLX, new kernel, MTP (7 drafts)", "value": 18.3 }
+      ]
+    },
+    {
+      "id": "verify_cost",
+      "title": "One model pass over N tokens, MLX",
+      "note": "full model, 305-token context, median of 7",
+      "categories": [1, 4, 5, 6, 8],
+      "series": [
+        { "id": "stock", "label": "stock", "values": [117.8, 123.7, 144.9, 178.7, 219.3] },
+        { "id": "kernel", "label": "new", "values": [118.8, 127.5, 129.3, 128.7, 130.5] }
+      ]
+    },
+    {
+      "id": "per_prompt",
+      "title": "By prompt, MLX with 7 drafts",
+      "note": "same configuration as the 18.3 row",
+      "points": [
+        { "run": "code_edit", "label": "code edit", "value": 26.2 },
+        { "run": "code_gen", "label": "code generation", "value": 22.8 },
+        { "run": "math", "label": "math", "value": 21.3 },
+        { "run": "summarize", "label": "summarizing", "value": 16.6 },
+        { "run": "explain", "label": "explanation", "value": 13.3 },
+        { "run": "prose", "label": "prose", "value": 9.6 }
+      ]
+    }
+  ]
+}

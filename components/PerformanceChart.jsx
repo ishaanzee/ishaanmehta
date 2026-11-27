@@ -12,7 +12,7 @@ export function Bars({ chart, unit, decimals = 2, highlight, scaleMax }) {
           <div className="performance-track" aria-hidden="true">
             <span className={`performance-bar${point.run === highlight ? " performance-bar-highlight" : ""}`} style={{ width: `${(point.value / max) * 100}%` }} />
           </div>
-          <span className="performance-value">{point.value.toFixed(decimals)}{unit === "milliseconds" ? "ms" : "s"}</span>
+          <span className="performance-value">{point.value.toFixed(decimals)}{unit === "milliseconds" ? "ms" : unit === "seconds" ? "s" : ""}</span>
         </div>
       ))}
     </div>

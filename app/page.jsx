@@ -28,6 +28,10 @@ export default function Home() {
           <div className="project-text"><h3>kernelopt</h3><p>Rewrote ballform&apos;s ball detector in MLX with custom Metal kernels. It&apos;s 1.8× faster than ONNX Runtime + Core ML on an M3 Pro with the same detections, and preprocessing went from 4.7 ms on the CPU to 0.42 ms on the GPU.</p><small>python / metal / mlx / gpu</small></div>
           <ProjectMedia project="kernelopt" variant="kernelopt" />
         </article></a>
+        <a className="project-link" href="/projects/specdec"><article className="project">
+          <div className="project-text"><h3>specdec</h3><p>Speculative decoding for a 27B language model on my M3 Pro. It generates 2.8× faster than llama.cpp on the same weights, after I rewrote the Metal kernel that made checking guessed tokens slow.</p><small>python / metal / mlx / llama.cpp</small></div>
+          <ProjectMedia project="specdec" variant="specdec" />
+        </article></a>
         <a className="project-link" href="/projects/claude-widget"><article className="project">
           <div className="project-text"><h3>claude usage widget</h3><p>An iPhone widget that shows my Claude session and weekly usage, so I always know how much I have left. A menu bar plugin on my Mac syncs the numbers through iCloud every 5 minutes.</p><small>javascript / scriptable / swiftbar</small></div>
           <ProjectMedia project="claude-widget" variant="widget" />

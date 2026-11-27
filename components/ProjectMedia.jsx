@@ -14,6 +14,16 @@ export default function ProjectMedia({ project, variant }) {
     );
   }
 
+  if (variant === "specdec") {
+    return (
+      <div className="media-placeholder kernel-cover" data-media={project} role="img" aria-label="Generation speed: 6.6 tokens per second with plain decoding, 18.3 with speculative decoding">
+        <strong>2.8×</strong>
+        <div className="kernel-cover-row"><span>plain decoding</span><span>6.6 tok/s</span><i><b style={{ width: `${(6.64 / 18.3) * 100}%` }} /></i></div>
+        <div className="kernel-cover-row kernel-cover-fast"><span>speculative</span><span>18.3 tok/s</span><i><b style={{ width: "100%" }} /></i></div>
+      </div>
+    );
+  }
+
   return (
     <div className="media-placeholder" data-media={project}>
       {path ? (
