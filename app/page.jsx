@@ -5,7 +5,7 @@ export default function Home() {
     <main className="page">
       <header>
         <h1>Ishaan Mehta</h1>
-        <p>comp eng @ waterloo · first year</p>
+        <p>comp eng @ waterloo</p>
         <nav>
           <a href="mailto:i4mehta@uwaterloo.ca">waterloo email</a>
           <a href="mailto:ishaanmehta2000@gmail.com">personal email</a>
